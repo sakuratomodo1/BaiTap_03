@@ -3,42 +3,67 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>List Users</title>
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <title>User Management</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        table { width: 100%; border-collapse: collapse; }
-        th, td { border: 1px solid #ddd; padding: 8px; }
-        th { background-color: #f2f2f2; }
-        tr:nth-child(even) { background-color: #f9f9f9; }
-        a { margin-right: 5px; }
+        body { background-color: #f8f9fa; font-family: 'Segoe UI', sans-serif; }
+        .table-container { background: white; border-radius: 10px; padding: 20px; box-shadow: 0 2px 15px rgba(0,0,0,0.05); }
+        .btn-action { width: 35px; height: 35px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; }
+        .table th { background-color: #343a40; color: white; border: none;}
     </style>
 </head>
-<body class="container">
-<h2 class="my-4">List Users</h2>
-<table class="table table-striped">
-    <thead class="thead-dark">
-    <tr>
-        <th>Email</th>
-        <th>First Name</th>
-        <th>Last Name</th>
-        <th>Address</th>
-        <th>Action</th>
-    </tr>
-    </thead>
-    <tbody>
-    <% for(let i=0; i < datalist.length; i++) { %>
-        <tr>
-            <td><%= datalist[i].email %></td>
-            <td><%= datalist[i].firstName %></td>
-            <td><%= datalist[i].lastName %></td>
-            <td><%= datalist[i].address %></td>
-            <td>
-                <a href="/edit-crud?id=<%= datalist[i]._id %>" class="btn btn-warning btn-sm">Edit</a>
-                <a href="/delete-crud?id=<%= datalist[i]._id %>" class="btn btn-danger btn-sm">Delete</a>
-            </td>
-        </tr>
+<body class="container py-5">
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="text-primary fw-bold"><i class="fa-solid fa-users me-2"></i>User List</h2>
+    <a href="/crud" class="btn btn-success rounded-pill px-4 shadow-sm">
+        <i class="fa-solid fa-plus me-1"></i> Add New User
+    </a>
+</div>
+
+<div class="table-container">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead>
+            <tr>
+                <th scope="col" class="py-3 ps-3 rounded-start">Email</th>
+                <th scope="col" class="py-3">First Name</th>
+                <th scope="col" class="py-3">Last Name</th>
+                <th scope="col" class="py-3">Address</th>
+                <th scope="col" class="py-3 text-center rounded-end">Action</th>
+            </tr>
+            </thead>
+            <tbody>
+            <% for(let i=0; i < datalist.length; i++) { %>
+                <tr>
+                    <td class="ps-3 fw-bold text-secondary"><%= datalist[i].email %></td>
+                    <td><%= datalist[i].firstName %></td>
+                    <td><%= datalist[i].lastName %></td>
+                    <td><%= datalist[i].address %></td>
+                    <td class="text-center">
+                        <a href="/edit-crud?id=<%= datalist[i]._id %>" class="btn btn-warning btn-action btn-sm text-white shadow-sm" title="Edit">
+                            <i class="fa-solid fa-pen"></i>
+                        </a>
+                        <a href="/delete-crud?id=<%= datalist[i]._id %>"
+                           class="btn btn-danger btn-action btn-sm ms-2 shadow-sm"
+                           title="Delete"
+                           onclick="return confirm('Are you sure you want to delete this user?')">
+                            <i class="fa-solid fa-trash"></i>
+                        </a>
+                    </td>
+                </tr>
+            <% } %>
+            </tbody>
+        </table>
+    </div>
+
+    <% if(datalist.length === 0) { %>
+        <div class="text-center py-5 text-muted">
+            <i class="fa-regular fa-folder-open fa-3x mb-3"></i>
+            <p>No users found in the database.</p>
+        </div>
     <% } %>
-    </tbody>
-</table>
+</div>
 </body>
 </html>
